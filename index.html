@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shashank K V — Application &amp; Production Support Engineer</title>
+  <title>Shashank K V — 3D Production Support Portfolio</title>
   <meta
     name="description"
-    content="Portfolio and interactive resume of Shashank K V — Application Support Engineer & Production Support Engineer with 3.8 years of experience at Tata Consultancy Services (TCS) supporting British Telecommunications (BT)."
+    content="Interactive 3D portfolio of Shashank K V — Application Support Engineer & Production Support Engineer with 3.8 years of experience at TCS supporting British Telecommunications (BT)."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -19,79 +19,36 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Scroll Progress Bar -->
-  <div class="scroll-progress" aria-hidden="true">
-    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
-  </div>
+  <!-- Full-Viewport 3D WebGL Canvas -->
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
 
-  <!-- Ambient Background Layers -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="grid-overlay"></div>
-  </div>
-
-  <!-- Sticky Navigation -->
+  <!-- Sticky Glass Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Shashank K V Home">
-        <span class="brand-monogram" aria-hidden="true">SK</span>
-        <span class="brand-text">
-          <span class="brand-name">Shashank K V</span>
-          <span class="brand-sub">App &amp; Production Support</span>
+      <a href="#top" class="brand" aria-label="Shashank K V 3D Home">
+        <span class="brand-cube" aria-hidden="true">SK</span>
+        <span class="brand-meta">
+          <span class="brand-name">SHASHANK K V</span>
+          <span class="brand-tag">3D // PROD-OPS</span>
         </span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#summary" class="nav-link is-active">Overview</a>
+        <a href="#hero-3d" class="nav-link is-active">3D Core</a>
+        <a href="#cube-stack" class="nav-link">3D Stack Cube</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#project" class="nav-link">BT Project</a>
-        <a href="#education" class="nav-link">Education</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <button
-          type="button"
-          class="cmd-trigger"
-          id="open-palette-btn"
-          aria-label="Open quick command palette"
-          title="Quick Actions (Ctrl+K)"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="M21 21l-4.35-4.35"></path>
-          </svg>
-          <span class="cmd-label">Quick Jump</span>
-          <kbd>Ctrl K</kbd>
+        <button type="button" class="btn-hud" id="toggle-3d-motion" title="Pause or resume 3D animation">
+          3D Motion: ON
         </button>
-
-        <button
-          type="button"
-          class="icon-btn"
-          id="theme-toggle"
-          aria-label="Toggle light and dark theme"
-          title="Toggle theme"
-        >
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <a
-          href="Resume.new%202.pdf"
-          target="_blank"
-          rel="noopener"
-          class="btn btn-sm btn-primary hide-xs"
-        >
+        <a href="Resume.new%202.pdf" target="_blank" rel="noopener" class="btn-hud btn-hud-accent">
           Resume PDF
         </a>
-
         <button
           type="button"
           class="icon-btn mobile-menu-btn"
@@ -109,12 +66,12 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav aria-label="Mobile Navigation">
-        <a href="#summary" class="mobile-nav-link">Overview</a>
+        <a href="#hero-3d" class="mobile-nav-link">3D Core</a>
+        <a href="#cube-stack" class="mobile-nav-link">3D Stack Cube</a>
         <a href="#skills" class="mobile-nav-link">Technical Skills</a>
-        <a href="#experience" class="mobile-nav-link">Professional Experience</a>
+        <a href="#experience" class="mobile-nav-link">TCS Experience</a>
         <a href="#project" class="mobile-nav-link">BT Project</a>
         <a href="#education" class="mobile-nav-link">Education &amp; Details</a>
         <a href="#contact" class="mobile-nav-link">Contact</a>
@@ -123,20 +80,19 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero section" id="summary">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="status-ribbon">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>24&times;7 Enterprise Production Operations &bull; SLA-Driven Support</span>
+    <!-- 3D Hero Stage -->
+    <section class="hero-stage section" id="hero-3d">
+      <div class="container hero-layout">
+        <div class="hero-glass tilt-card" data-tilt-max="8">
+          <div class="tilt-glare"></div>
+          <div class="hud-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>INTERACTIVE 3D PORTFOLIO &bull; 24&times;7 PRODUCTION OPS</span>
           </div>
 
-          <h1 class="hero-title">
-            Shashank K V
-          </h1>
-          <p class="hero-role">
-            Application Support Engineer <span class="role-divider">/</span> Production Support Engineer
+          <h1 class="hero-title">SHASHANK K V</h1>
+          <p class="hero-subtitle">
+            Application Support Engineer <span class="slash">//</span> Production Support Engineer
           </p>
 
           <p class="hero-summary">
@@ -146,436 +102,351 @@
             deployments, and SLA-driven operations.
           </p>
 
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">
-              <span>Contact Shashank</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7"></path>
-              </svg>
-            </a>
-            <a href="Resume.new%202.pdf" download="Shashank_KV_Resume.pdf" class="btn btn-secondary">
+          <div class="hero-cta">
+            <a href="#cube-stack" class="btn-3d btn-3d-primary">Explore 3D Stack</a>
+            <a href="Resume.new%202.pdf" download="Shashank_KV_Resume.pdf" class="btn-3d btn-3d-ghost">
               Download PDF
             </a>
-            <button type="button" class="btn btn-secondary" id="download-vcard-btn">
-              Save Contact (.vcf)
-            </button>
-            <button type="button" class="btn btn-ghost" id="print-btn">
-              Print
-            </button>
+            <a href="#contact" class="btn-3d btn-3d-ghost">Contact</a>
           </div>
 
-          <div class="kpi-strip" aria-label="Profile Key Facts">
-            <div class="kpi-item">
-              <span class="kpi-num">3.8 Yrs</span>
-              <span class="kpi-text">Enterprise App &amp; Prod Support</span>
+          <div class="hero-stats-3d">
+            <div class="stat-pill">
+              <span class="stat-val">3.8 YRS</span>
+              <span class="stat-lbl">TCS Production Ops</span>
             </div>
-            <div class="kpi-item">
-              <span class="kpi-num">TCS &rarr; BT</span>
-              <span class="kpi-text">Oct 2022 &ndash; July 01 2026</span>
+            <div class="stat-pill">
+              <span class="stat-val">24&times;7</span>
+              <span class="stat-lbl">BT Telecom Support</span>
             </div>
-            <div class="kpi-item">
-              <span class="kpi-num">24&times;7 Ops</span>
-              <span class="kpi-text">Monitoring, Deployments &amp; RCA</span>
+            <div class="stat-pill">
+              <span class="stat-val">SLA</span>
+              <span class="stat-lbl">Incident &amp; RCA Driven</span>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Production Architecture Explorer -->
-        <aside class="arch-card reveal" aria-label="Interactive Production Stack Explorer">
-          <div class="arch-top">
-            <div class="window-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <span class="arch-path">bt-prod-ops // interactive-stack</span>
-            <span class="arch-status">LIVE</span>
+        <!-- 3D Scene HUD Controls -->
+        <aside class="scene-hud tilt-card" data-tilt-max="10" aria-label="3D Scene Controls">
+          <div class="tilt-glare"></div>
+          <div class="hud-header">
+            <span class="hud-code">WEBGL // 3D ENGINE</span>
+            <span class="hud-state" id="webgl-status">3D ACTIVE</span>
+          </div>
+          <p class="hud-note">
+            Move your cursor or drag on the stage to orbit the 3D Production Operations Core. Switch 3D geometry modes below:
+          </p>
+
+          <div class="mode-buttons" role="group" aria-label="3D Geometry Modes">
+            <button type="button" class="mode-btn is-active" data-scene-mode="core">
+              01. Ops Core &amp; Satellites
+            </button>
+            <button type="button" class="mode-btn" data-scene-mode="torus">
+              02. Telecom Flux Knot
+            </button>
+            <button type="button" class="mode-btn" data-scene-mode="matrix">
+              03. Node Lattice Grid
+            </button>
           </div>
 
-          <div class="arch-body">
-            <p class="arch-hint">Select any operational layer to inspect tools &amp; ownership:</p>
-
-            <div class="arch-nodes" role="tablist" aria-label="Operational Stack Layers">
-              <button type="button" class="arch-node is-active" data-layer="observability" role="tab" aria-selected="true">
-                <span class="node-idx">01</span>
-                <span class="node-name">Observability</span>
-                <span class="node-sub">Dynatrace &bull; Splunk</span>
-              </button>
-              <button type="button" class="arch-node" data-layer="middleware" role="tab" aria-selected="false">
-                <span class="node-idx">02</span>
-                <span class="node-name">Middleware &amp; TLS</span>
-                <span class="node-sub">WebLogic &bull; JARVIS</span>
-              </button>
-              <button type="button" class="arch-node" data-layer="os" role="tab" aria-selected="false">
-                <span class="node-idx">03</span>
-                <span class="node-name">Linux &amp; Scripting</span>
-                <span class="node-sub">Oracle Linux &bull; Shell</span>
-              </button>
-              <button type="button" class="arch-node" data-layer="database" role="tab" aria-selected="false">
-                <span class="node-idx">04</span>
-                <span class="node-name">Database &amp; ITSM</span>
-                <span class="node-sub">PL/SQL &bull; ServiceNow</span>
-              </button>
-            </div>
-
-            <div class="arch-inspector" id="arch-inspector" aria-live="polite">
-              <div class="inspector-head">
-                <span class="inspector-tag" id="inspector-tag">MONITORING &amp; LOGGING</span>
-                <strong id="inspector-title">Proactive Application Observability</strong>
-              </div>
-              <p class="inspector-desc" id="inspector-desc">
-                Real-time application monitoring, log analysis, performance diagnostics, and alert management using Dynatrace, Splunk, and JARVIS across 24&times;7 BT production systems.
-              </p>
-              <div class="inspector-chips" id="inspector-chips">
-                <span class="chip">Dynatrace</span>
-                <span class="chip">Splunk</span>
-                <span class="chip">JARVIS</span>
-                <span class="chip">Log Analysis</span>
-                <span class="chip">Alert Management</span>
-              </div>
-            </div>
-
-            <div class="arch-footer">
-              <button type="button" class="inline-copy" data-copy="+91 9902269678">
-                <span class="copy-k">TEL</span>
-                <span>+91 9902269678</span>
-              </button>
-              <button type="button" class="inline-copy" data-copy="Shashankgowda7214@gmail.com">
-                <span class="copy-k">MAIL</span>
-                <span>Shashankgowda7214@gmail.com</span>
-              </button>
-            </div>
+          <div class="hud-telemetry">
+            <div><span>CLIENT</span><strong>British Telecommunications (BT)</strong></div>
+            <div><span>EMPLOYER</span><strong>Tata Consultancy Services (TCS)</strong></div>
+            <div><span>TENURE</span><strong>Oct 2022 &ndash; July 01 2026</strong></div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Core Pillars Bento -->
-    <section class="section section-compact" aria-label="Core Operational Pillars">
+    <!-- Interactive 3D Rotating Cube Stack -->
+    <section class="section" id="cube-stack">
       <div class="container">
-        <div class="bento-pillars reveal">
-          <div class="pillar-tile">
-            <span class="pillar-num">01</span>
-            <h3>24&times;7 Incident &amp; SLA Ownership</h3>
-            <p>ServiceNow incident management, change management, service requests, and SLA-driven production operations.</p>
+        <div class="section-head">
+          <span class="section-kicker">01 // INTERACTIVE 3D CUBE</span>
+          <h2 class="section-title">Rotate the 3D Production Stack</h2>
+          <p class="section-desc">
+            Drag the 3D cube directly or click a face button to rotate to any layer of Shashank&rsquo;s production stack.
+          </p>
+        </div>
+
+        <div class="cube-showcase">
+          <div class="cube-stage" id="cube-stage" aria-label="Draggable 3D Production Stack Cube">
+            <div class="cube-3d" id="cube-3d">
+              <div class="cube-face face-front">
+                <span class="face-tag">FACE 01 // OS &amp; SCRIPTING</span>
+                <h3>Linux &amp; Shell</h3>
+                <p>Linux, Oracle Linux, Unix, Shell Environment, Shell Scripting, Process Automation</p>
+              </div>
+              <div class="cube-face face-back">
+                <span class="face-tag">FACE 02 // DATABASE</span>
+                <h3>Oracle &amp; PL/SQL</h3>
+                <p>Oracle Database, PL/SQL, SQL, Database Troubleshooting, Query Analysis</p>
+              </div>
+              <div class="cube-face face-right">
+                <span class="face-tag">FACE 03 // MIDDLEWARE</span>
+                <h3>WebLogic &amp; JARVIS</h3>
+                <p>WebLogic Server Admin, JAR File Deployment, App Configuration, Keystores</p>
+              </div>
+              <div class="cube-face face-left">
+                <span class="face-tag">FACE 04 // OBSERVABILITY</span>
+                <h3>Dynatrace &amp; Splunk</h3>
+                <p>Application Monitoring, Log Analysis, Performance Monitoring, Alert Management</p>
+              </div>
+              <div class="cube-face face-top">
+                <span class="face-tag">FACE 05 // ITSM &amp; SLA</span>
+                <h3>ServiceNow</h3>
+                <p>Incident Management, Change Management, Service Requests, SLA Monitoring</p>
+              </div>
+              <div class="cube-face face-bottom">
+                <span class="face-tag">FACE 06 // SECURITY</span>
+                <h3>SSL/TLS &amp; Connectivity</h3>
+                <p>Certificate Management, Connectivity Troubleshooting, Secure App Communication</p>
+              </div>
+            </div>
           </div>
-          <div class="pillar-tile">
-            <span class="pillar-num">02</span>
-            <h3>WebLogic &amp; Release Operations</h3>
-            <p>WebLogic server administration, JARVIS monitoring, JAR file deployments, application configuration, and keystores.</p>
-          </div>
-          <div class="pillar-tile">
-            <span class="pillar-num">03</span>
-            <h3>Linux, Migration &amp; Automation</h3>
-            <p>Linux/Oracle Linux administration, Oracle Linux migration support, shell scripting, and process automation.</p>
-          </div>
-          <div class="pillar-tile">
-            <span class="pillar-num">04</span>
-            <h3>Backend &amp; Security Diagnostics</h3>
-            <p>Oracle Database PL/SQL troubleshooting, query analysis, SSL/TLS certificate management, and connectivity checks.</p>
+
+          <div class="cube-controls">
+            <h3>Select Stack Face</h3>
+            <div class="face-selector">
+              <button type="button" class="face-btn is-active" data-face="front">01. Linux &amp; Shell</button>
+              <button type="button" class="face-btn" data-face="right">02. WebLogic &amp; JARVIS</button>
+              <button type="button" class="face-btn" data-face="back">03. Oracle &amp; PL/SQL</button>
+              <button type="button" class="face-btn" data-face="left">04. Dynatrace &amp; Splunk</button>
+              <button type="button" class="face-btn" data-face="top">05. ServiceNow ITSM</button>
+              <button type="button" class="face-btn" data-face="bottom">06. SSL/TLS Security</button>
+            </div>
+            <p class="cube-tip">
+              Tip: You can also click and drag directly on the 3D cube to inspect any angle in 3D space.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Technical Skills Section -->
-    <section class="section section-alt" id="skills">
+    <!-- 3D Tilt Skill Cards -->
+    <section class="section" id="skills">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">01 // TECHNICAL MATRIX</span>
-            <h2 class="section-title">Technical Skills</h2>
-          </div>
+        <div class="section-head">
+          <span class="section-kicker">02 // 3D CAPABILITY MATRIX</span>
+          <h2 class="section-title">Technical Skills</h2>
           <p class="section-desc">
-            Filter by operational domain or search across all 8 skill categories from the resume.
+            Move your pointer across each card for real-time 3D perspective tilt and depth response.
           </p>
         </div>
 
-        <div class="skills-controls reveal">
-          <div class="filter-pills" role="tablist" aria-label="Filter skills by category">
-            <button type="button" class="filter-pill is-active" data-filter="all">All Domains</button>
+        <div class="skills-toolbar">
+          <div class="filter-pills" role="tablist" aria-label="Filter skills by domain">
+            <button type="button" class="filter-pill is-active" data-filter="all">All (8)</button>
             <button type="button" class="filter-pill" data-filter="support">Support &amp; ITSM</button>
             <button type="button" class="filter-pill" data-filter="infra">OS &amp; Middleware</button>
-            <button type="button" class="filter-pill" data-filter="data">Databases &amp; Scripting</button>
+            <button type="button" class="filter-pill" data-filter="data">Database &amp; Scripting</button>
             <button type="button" class="filter-pill" data-filter="observability">Monitoring &amp; Security</button>
           </div>
-
-          <div class="search-meta-wrap">
-            <div class="skill-search-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M21 21l-4.35-4.35"></path>
-              </svg>
-              <input
-                type="search"
-                id="skill-search"
-                class="skill-search"
-                placeholder="Search skill (e.g. WebLogic, PL/SQL, SSL/TLS)..."
-                aria-label="Search technical skills"
-              />
-            </div>
-            <span class="skills-counter" id="skills-counter">8 / 8 domains</span>
-          </div>
+          <input
+            type="search"
+            id="skill-search"
+            class="skill-search"
+            placeholder="Search skills (e.g. WebLogic, PL/SQL, Splunk)..."
+            aria-label="Search technical skills"
+          />
         </div>
 
-        <div class="skills-grid" id="skills-grid">
-          <article class="skill-card reveal" data-group="support">
-            <div class="skill-card-head">
-              <span class="skill-code">OPS-01</span>
-              <h3>Application &amp; Production Support</h3>
-            </div>
-            <div class="tag-list">
-              <span class="tag">Application Support</span>
-              <span class="tag">Production Support</span>
-              <span class="tag">Incident Management</span>
-              <span class="tag">Problem Management</span>
-              <span class="tag">Root Cause Analysis (RCA)</span>
-              <span class="tag">Troubleshooting</span>
-              <span class="tag">Production Monitoring</span>
-            </div>
-          </article>
-
-          <article class="skill-card reveal" data-group="infra">
-            <div class="skill-card-head">
-              <span class="skill-code">OS-02</span>
-              <h3>Operating Systems</h3>
-            </div>
-            <div class="tag-list">
-              <span class="tag">Linux</span>
-              <span class="tag">Oracle Linux</span>
-              <span class="tag">Unix</span>
-              <span class="tag">Shell Environment</span>
+        <div class="skills-grid-3d">
+          <article class="skill-card-3d tilt-card" data-group="support" data-tilt-max="12">
+            <div class="tilt-glare"></div>
+            <span class="card-idx">OPS-01</span>
+            <h3>Application &amp; Production Support</h3>
+            <div class="tag-cloud">
+              <span>Application Support</span>
+              <span>Production Support</span>
+              <span>Incident Management</span>
+              <span>Problem Management</span>
+              <span>Root Cause Analysis (RCA)</span>
+              <span>Troubleshooting</span>
+              <span>Production Monitoring</span>
             </div>
           </article>
 
-          <article class="skill-card reveal" data-group="data">
-            <div class="skill-card-head">
-              <span class="skill-code">DB-03</span>
-              <h3>Databases</h3>
-            </div>
-            <div class="tag-list">
-              <span class="tag">Oracle Database</span>
-              <span class="tag">PL/SQL</span>
-              <span class="tag">SQL</span>
-              <span class="tag">Database Troubleshooting</span>
-              <span class="tag">Query Analysis</span>
+          <article class="skill-card-3d tilt-card" data-group="infra" data-tilt-max="12">
+            <div class="tilt-glare"></div>
+            <span class="card-idx">OS-02</span>
+            <h3>Operating Systems</h3>
+            <div class="tag-cloud">
+              <span>Linux</span>
+              <span>Oracle Linux</span>
+              <span>Unix</span>
+              <span>Shell Environment</span>
             </div>
           </article>
 
-          <article class="skill-card reveal" data-group="infra">
-            <div class="skill-card-head">
-              <span class="skill-code">MW-04</span>
-              <h3>Middleware</h3>
-            </div>
-            <div class="tag-list">
-              <span class="tag">WebLogic</span>
-              <span class="tag">JARVIS</span>
-              <span class="tag">JAR File Deployment</span>
-              <span class="tag">Application Configuration</span>
-              <span class="tag">Server Monitoring</span>
-            </div>
-          </article>
-
-          <article class="skill-card reveal" data-group="observability">
-            <div class="skill-card-head">
-              <span class="skill-code">MON-05</span>
-              <h3>Monitoring &amp; Logging</h3>
-            </div>
-            <div class="tag-list">
-              <span class="tag">Dynatrace</span>
-              <span class="tag">Splunk</span>
-              <span class="tag">Application Monitoring</span>
-              <span class="tag">Log Analysis</span>
-              <span class="tag">Performance Monitoring</span>
-              <span class="tag">Alert Management</span>
+          <article class="skill-card-3d tilt-card" data-group="data" data-tilt-max="12">
+            <div class="tilt-glare"></div>
+            <span class="card-idx">DB-03</span>
+            <h3>Databases</h3>
+            <div class="tag-cloud">
+              <span>Oracle Database</span>
+              <span>PL/SQL</span>
+              <span>SQL</span>
+              <span>Database Troubleshooting</span>
+              <span>Query Analysis</span>
             </div>
           </article>
 
-          <article class="skill-card reveal" data-group="support">
-            <div class="skill-card-head">
-              <span class="skill-code">ITSM-06</span>
-              <h3>IT Service Management</h3>
-            </div>
-            <div class="tag-list">
-              <span class="tag">ServiceNow</span>
-              <span class="tag">Incident Management</span>
-              <span class="tag">Change Management</span>
-              <span class="tag">Service Requests</span>
-              <span class="tag">Ticket Management</span>
-              <span class="tag">SLA Monitoring</span>
+          <article class="skill-card-3d tilt-card" data-group="infra" data-tilt-max="12">
+            <div class="tilt-glare"></div>
+            <span class="card-idx">MW-04</span>
+            <h3>Middleware</h3>
+            <div class="tag-cloud">
+              <span>WebLogic</span>
+              <span>JARVIS</span>
+              <span>JAR File Deployment</span>
+              <span>Application Configuration</span>
+              <span>Server Monitoring</span>
             </div>
           </article>
 
-          <article class="skill-card reveal" data-group="observability">
-            <div class="skill-card-head">
-              <span class="skill-code">SEC-07</span>
-              <h3>Security &amp; Connectivity</h3>
-            </div>
-            <div class="tag-list">
-              <span class="tag">SSL/TLS</span>
-              <span class="tag">Certificate Management</span>
-              <span class="tag">Connectivity Troubleshooting</span>
-              <span class="tag">Secure Application Communication</span>
+          <article class="skill-card-3d tilt-card" data-group="observability" data-tilt-max="12">
+            <div class="tilt-glare"></div>
+            <span class="card-idx">MON-05</span>
+            <h3>Monitoring &amp; Logging</h3>
+            <div class="tag-cloud">
+              <span>Dynatrace</span>
+              <span>Splunk</span>
+              <span>Application Monitoring</span>
+              <span>Log Analysis</span>
+              <span>Performance Monitoring</span>
+              <span>Alert Management</span>
             </div>
           </article>
 
-          <article class="skill-card reveal" data-group="data">
-            <div class="skill-card-head">
-              <span class="skill-code">AUTO-08</span>
-              <h3>Scripting</h3>
+          <article class="skill-card-3d tilt-card" data-group="support" data-tilt-max="12">
+            <div class="tilt-glare"></div>
+            <span class="card-idx">ITSM-06</span>
+            <h3>IT Service Management</h3>
+            <div class="tag-cloud">
+              <span>ServiceNow</span>
+              <span>Incident Management</span>
+              <span>Change Management</span>
+              <span>Service Requests</span>
+              <span>Ticket Management</span>
+              <span>SLA Monitoring</span>
             </div>
-            <div class="tag-list">
-              <span class="tag">Shell Scripting</span>
-              <span class="tag">Script Execution</span>
-              <span class="tag">Process Automation</span>
+          </article>
+
+          <article class="skill-card-3d tilt-card" data-group="observability" data-tilt-max="12">
+            <div class="tilt-glare"></div>
+            <span class="card-idx">SEC-07</span>
+            <h3>Security &amp; Connectivity</h3>
+            <div class="tag-cloud">
+              <span>SSL/TLS</span>
+              <span>Certificate Management</span>
+              <span>Connectivity Troubleshooting</span>
+              <span>Secure Application Communication</span>
+            </div>
+          </article>
+
+          <article class="skill-card-3d tilt-card" data-group="data" data-tilt-max="12">
+            <div class="tilt-glare"></div>
+            <span class="card-idx">AUTO-08</span>
+            <h3>Scripting</h3>
+            <div class="tag-cloud">
+              <span>Shell Scripting</span>
+              <span>Script Execution</span>
+              <span>Process Automation</span>
             </div>
           </article>
         </div>
 
-        <div class="no-results" id="skills-empty" hidden>
-          <p>No matching skills found for your current filter.</p>
-          <button type="button" class="btn btn-sm btn-secondary" id="reset-skills-btn">Reset Filters</button>
-        </div>
+        <p class="no-results" id="skills-empty" hidden>No matching skills found.</p>
       </div>
     </section>
 
-    <!-- Professional Experience Section -->
+    <!-- Experience Section -->
     <section class="section" id="experience">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">02 // WORK HISTORY</span>
-            <h2 class="section-title">Professional Experience</h2>
-          </div>
-          <p class="section-desc">
-            3.8 years of hands-on production operations, troubleshooting, and cross-functional RCA delivery.
-          </p>
+        <div class="section-head">
+          <span class="section-kicker">03 // CAREER NODE</span>
+          <h2 class="section-title">Professional Experience</h2>
         </div>
 
-        <article class="experience-card reveal">
-          <div class="exp-header">
-            <div class="exp-brand">
-              <div class="company-badge">TCS</div>
-              <div>
-                <h3>Tata Consultancy Services (TCS)</h3>
-                <p class="exp-role">Application Support Engineer / Production Support Engineer</p>
-              </div>
+        <article class="glass-panel-3d tilt-card" data-tilt-max="6">
+          <div class="tilt-glare"></div>
+          <div class="panel-head">
+            <div>
+              <h3>Tata Consultancy Services (TCS)</h3>
+              <p class="panel-role">Application Support Engineer / Production Support Engineer</p>
             </div>
-            <div class="exp-badges">
-              <span class="date-pill">Oct 2022 &ndash; July 01 2026</span>
-              <span class="env-pill">24&times;7 Production</span>
-            </div>
+            <span class="date-chip">Oct 2022 &ndash; July 01 2026</span>
           </div>
 
-          <div class="exp-grid">
-            <ol class="responsibility-list">
-              <li>Supported British Telecommunications (BT) applications in a 24&times;7 production environment.</li>
-              <li>Monitored enterprise applications using Dynatrace, Splunk, and JARVIS.</li>
-              <li>Resolved incidents and service requests through ServiceNow while meeting SLA targets.</li>
-              <li>Performed Linux administration, shell scripting, log analysis, and application troubleshooting.</li>
-              <li>Executed PL/SQL queries for backend troubleshooting and validation.</li>
-              <li>Managed SSL/TLS certificates, WebLogic keystores, deployments, and Oracle Linux migration.</li>
-              <li>Worked with cross-functional teams for root cause analysis and permanent fixes.</li>
-            </ol>
-
-            <aside class="exp-stack-panel" aria-label="Tools Used at TCS">
-              <h4>Primary Production Stack</h4>
-              <div class="mini-tags">
-                <span>Linux</span>
-                <span>Oracle Linux</span>
-                <span>WebLogic</span>
-                <span>JARVIS</span>
-                <span>PL/SQL</span>
-                <span>Shell Scripting</span>
-                <span>Dynatrace</span>
-                <span>Splunk</span>
-                <span>ServiceNow</span>
-                <span>SSL/TLS Keystores</span>
-              </div>
-            </aside>
-          </div>
+          <ol class="ops-list">
+            <li>Supported British Telecommunications (BT) applications in a 24&times;7 production environment.</li>
+            <li>Monitored enterprise applications using Dynatrace, Splunk, and JARVIS.</li>
+            <li>Resolved incidents and service requests through ServiceNow while meeting SLA targets.</li>
+            <li>Performed Linux administration, shell scripting, log analysis, and application troubleshooting.</li>
+            <li>Executed PL/SQL queries for backend troubleshooting and validation.</li>
+            <li>Managed SSL/TLS certificates, WebLogic keystores, deployments, and Oracle Linux migration.</li>
+            <li>Worked with cross-functional teams for root cause analysis and permanent fixes.</li>
+          </ol>
         </article>
       </div>
     </section>
 
-    <!-- Project Experience & Summary Section -->
-    <section class="section section-alt" id="project">
+    <!-- Project Experience Section (3D Flip Card + Tabs) -->
+    <section class="section" id="project">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">03 // CLIENT PROJECT</span>
-            <h2 class="section-title">British Telecommunications (BT)</h2>
-          </div>
-          <p class="section-desc">
-            End-to-end Application and Production Support ensuring high availability, stability, and business continuity.
-          </p>
+        <div class="section-head">
+          <span class="section-kicker">04 // CLIENT TELECOM SYSTEM</span>
+          <h2 class="section-title">Project Experience: British Telecommunications (BT)</h2>
         </div>
 
-        <div class="project-shell reveal">
-          <div class="project-topbar">
-            <div>
-              <span class="client-kicker">CLIENT ENGAGEMENT</span>
-              <h3>British Telecommunications (BT)</h3>
-              <p class="project-role">Role: Application Support Engineer / Production Support Engineer</p>
-            </div>
-            <span class="status-pill">High Availability &amp; Business Continuity</span>
-          </div>
-
-          <div class="project-tabs" role="tablist" aria-label="Project details views">
-            <button type="button" class="tab-btn is-active" data-tab="highlights" role="tab" aria-selected="true">
-              Project Responsibilities
-            </button>
-            <button type="button" class="tab-btn" data-tab="summary" role="tab" aria-selected="false">
-              Project Summary
-            </button>
-            <button type="button" class="tab-btn" data-tab="workflow" role="tab" aria-selected="false">
-              Incident-to-RCA Workflow
+        <div class="flip-card-wrap">
+          <div class="flip-controls">
+            <button type="button" class="btn-3d btn-3d-primary" id="flip-project-btn">
+              Flip 3D Project Card (Responsibilities &harr; Summary)
             </button>
           </div>
 
-          <div class="tab-panel is-active" id="tab-highlights" role="tabpanel">
-            <ul class="bullet-list">
-              <li>Supported mission-critical telecom applications ensuring high availability and business continuity.</li>
-              <li>Performed proactive monitoring, incident management, problem management, and production support.</li>
-              <li>Handled WebLogic server administration, Linux troubleshooting, PL/SQL query execution, deployments, and certificate management.</li>
-              <li>Used ServiceNow, Dynatrace, Splunk, and JARVIS for ticket management, monitoring, and diagnostics.</li>
-              <li>Collaborated with development, infrastructure, and database teams to resolve critical production issues and perform Root Cause Analysis (RCA).</li>
-            </ul>
-          </div>
+          <div class="flip-scene">
+            <div class="flip-card" id="project-flip-card">
+              <div class="flip-face flip-front">
+                <div class="panel-head">
+                  <div>
+                    <span class="card-idx">FRONT // KEY RESPONSIBILITIES</span>
+                    <h3>British Telecommunications (BT)</h3>
+                    <p class="panel-role">Role: Application Support Engineer / Production Support Engineer</p>
+                  </div>
+                  <span class="date-chip">24&times;7 Production</span>
+                </div>
+                <ul class="bullet-list">
+                  <li>Supported mission-critical telecom applications ensuring high availability and business continuity.</li>
+                  <li>Performed proactive monitoring, incident management, problem management, and production support.</li>
+                  <li>Handled WebLogic server administration, Linux troubleshooting, PL/SQL query execution, deployments, and certificate management.</li>
+                  <li>Used ServiceNow, Dynatrace, Splunk, and JARVIS for ticket management, monitoring, and diagnostics.</li>
+                  <li>Collaborated with development, infrastructure, and database teams to resolve critical production issues and perform Root Cause Analysis (RCA).</li>
+                </ul>
+              </div>
 
-          <div class="tab-panel" id="tab-summary" role="tabpanel" hidden>
-            <p class="summary-prose">
-              Provided end-to-end Application and Production Support for mission-critical telecom applications at
-              British Telecommunications (BT), ensuring high availability, stability, and business continuity.
-              Responsible for proactive application monitoring, incident and problem management, production
-              troubleshooting, and timely resolution of critical issues. Supported WebLogic servers and Linux
-              environments, performed PL/SQL and database-related troubleshooting, application deployments, and
-              SSL/TLS certificate management. Utilized ServiceNow, Dynatrace, Splunk, and JARVIS for incident
-              tracking, monitoring, log analysis, and application diagnostics. Worked closely with development,
-              infrastructure, and database teams to troubleshoot complex production issues, identify root causes,
-              implement corrective actions, and maintain reliable application operations.
-            </p>
-          </div>
-
-          <div class="tab-panel" id="tab-workflow" role="tabpanel" hidden>
-            <div class="workflow-steps">
-              <div class="wf-step">
-                <span class="wf-num">STEP 01</span>
-                <h4>Detect &amp; Monitor</h4>
-                <p>Proactive monitoring and alert management via Dynatrace, Splunk, and JARVIS to catch anomalies early.</p>
-              </div>
-              <div class="wf-step">
-                <span class="wf-num">STEP 02</span>
-                <h4>Triage &amp; Track</h4>
-                <p>Log, prioritize, and track incidents, service requests, and changes in ServiceNow against SLA targets.</p>
-              </div>
-              <div class="wf-step">
-                <span class="wf-num">STEP 03</span>
-                <h4>Diagnose &amp; Resolve</h4>
-                <p>Inspect Linux/WebLogic logs, run shell scripts, execute PL/SQL validation queries, and verify SSL/TLS connectivity.</p>
-              </div>
-              <div class="wf-step">
-                <span class="wf-num">STEP 04</span>
-                <h4>RCA &amp; Permanent Fix</h4>
-                <p>Partner with development, infrastructure, and database teams to drive Root Cause Analysis and corrective actions.</p>
+              <div class="flip-face flip-back">
+                <div class="panel-head">
+                  <div>
+                    <span class="card-idx">BACK // PROJECT SUMMARY</span>
+                    <h3>End-to-End Telecom Production Support</h3>
+                    <p class="panel-role">British Telecommunications (BT)</p>
+                  </div>
+                  <span class="date-chip">RCA &amp; Continuity</span>
+                </div>
+                <p class="summary-prose">
+                  Provided end-to-end Application and Production Support for mission-critical telecom applications at
+                  British Telecommunications (BT), ensuring high availability, stability, and business continuity.
+                  Responsible for proactive application monitoring, incident and problem management, production
+                  troubleshooting, and timely resolution of critical issues. Supported WebLogic servers and Linux
+                  environments, performed PL/SQL and database-related troubleshooting, application deployments, and
+                  SSL/TLS certificate management. Utilized ServiceNow, Dynatrace, Splunk, and JARVIS for incident
+                  tracking, monitoring, log analysis, and application diagnostics. Worked closely with development,
+                  infrastructure, and database teams to troubleshoot complex production issues, identify root causes,
+                  implement corrective actions, and maintain reliable application operations.
+                </p>
               </div>
             </div>
           </div>
@@ -586,46 +457,31 @@
     <!-- Education & Personal Details -->
     <section class="section" id="education">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">04 // CREDENTIALS &amp; PROFILE</span>
-            <h2 class="section-title">Education &amp; Personal Information</h2>
-          </div>
+        <div class="section-head">
+          <span class="section-kicker">05 // CREDENTIALS</span>
+          <h2 class="section-title">Education &amp; Personal Information</h2>
         </div>
 
-        <div class="two-col-grid">
-          <article class="info-card reveal">
-            <span class="card-kicker">EDUCATION</span>
+        <div class="two-col-3d">
+          <article class="glass-panel-3d tilt-card" data-tilt-max="10">
+            <div class="tilt-glare"></div>
+            <span class="card-idx">EDUCATION</span>
             <h3>Bachelor of Engineering (Marine Engineering)</h3>
-            <p class="info-sub">Srinivas Institute of Technology</p>
-            <div class="edu-footer">
-              <span class="date-pill">2018 &ndash; 2022</span>
+            <p class="panel-role">Srinivas Institute of Technology</p>
+            <div class="edu-year">
+              <span class="date-chip">2018 &ndash; 2022</span>
             </div>
           </article>
 
-          <article class="info-card reveal">
-            <span class="card-kicker">PERSONAL INFORMATION</span>
+          <article class="glass-panel-3d tilt-card" data-tilt-max="10">
+            <div class="tilt-glare"></div>
+            <span class="card-idx">PERSONAL INFORMATION</span>
             <dl class="details-list">
-              <div class="detail-row">
-                <dt>Name</dt>
-                <dd>Shashank K V</dd>
-              </div>
-              <div class="detail-row">
-                <dt>Date of Birth</dt>
-                <dd>14 Aug 1999</dd>
-              </div>
-              <div class="detail-row">
-                <dt>Nationality</dt>
-                <dd>Indian</dd>
-              </div>
-              <div class="detail-row">
-                <dt>Father&rsquo;s Name</dt>
-                <dd>Venkatesh K M</dd>
-              </div>
-              <div class="detail-row">
-                <dt>Languages Known</dt>
-                <dd>English, Kannada, Hindi, Telugu</dd>
-              </div>
+              <div><dt>Name</dt><dd>Shashank K V</dd></div>
+              <div><dt>Date of Birth</dt><dd>14 Aug 1999</dd></div>
+              <div><dt>Nationality</dt><dd>Indian</dd></div>
+              <div><dt>Father&rsquo;s Name</dt><dd>Venkatesh K M</dd></div>
+              <div><dt>Languages Known</dt><dd>English, Kannada, Hindi, Telugu</dd></div>
             </dl>
           </article>
         </div>
@@ -633,44 +489,41 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="section section-alt" id="contact">
+    <section class="section" id="contact">
       <div class="container">
-        <div class="contact-panel reveal">
-          <div class="contact-left">
-            <span class="section-kicker">05 // DIRECT CONTACT</span>
-            <h2>Let&rsquo;s Connect</h2>
-            <p>
-              Available for Application Support Engineer, Production Support Engineer, and Enterprise Operations roles.
-            </p>
-            <div class="contact-cta-row">
-              <a href="mailto:Shashankgowda7214@gmail.com" class="btn btn-primary">Send Email</a>
-              <a href="tel:+919902269678" class="btn btn-secondary">Call +91 9902269678</a>
+        <div class="glass-panel-3d contact-3d tilt-card" data-tilt-max="6">
+          <div class="tilt-glare"></div>
+          <div>
+            <span class="card-idx">06 // DIRECT UPLINK</span>
+            <h2>Contact Shashank K V</h2>
+            <p class="panel-role">Application Support Engineer | Production Support Engineer</p>
+            <div class="contact-buttons">
+              <a href="mailto:Shashankgowda7214@gmail.com" class="btn-3d btn-3d-primary">Email Now</a>
+              <a href="tel:+919902269678" class="btn-3d btn-3d-ghost">Call +91 9902269678</a>
             </div>
           </div>
 
-          <div class="contact-right">
-            <div class="contact-row">
+          <div class="contact-list">
+            <div class="contact-tile">
               <div>
-                <span class="contact-label">Phone</span>
-                <a href="tel:+919902269678" class="contact-val">+91 9902269678</a>
+                <span class="contact-k">PHONE</span>
+                <a href="tel:+919902269678">+91 9902269678</a>
               </div>
-              <button type="button" class="mini-copy" data-copy="+91 9902269678">Copy</button>
+              <button type="button" class="copy-btn" data-copy="+91 9902269678">Copy</button>
             </div>
-
-            <div class="contact-row">
+            <div class="contact-tile">
               <div>
-                <span class="contact-label">Email</span>
-                <a href="mailto:Shashankgowda7214@gmail.com" class="contact-val">Shashankgowda7214@gmail.com</a>
+                <span class="contact-k">EMAIL</span>
+                <a href="mailto:Shashankgowda7214@gmail.com">Shashankgowda7214@gmail.com</a>
               </div>
-              <button type="button" class="mini-copy" data-copy="Shashankgowda7214@gmail.com">Copy</button>
+              <button type="button" class="copy-btn" data-copy="Shashankgowda7214@gmail.com">Copy</button>
             </div>
-
-            <div class="contact-row">
+            <div class="contact-tile">
               <div>
-                <span class="contact-label">LinkedIn</span>
-                <span class="contact-val">Shashank K V</span>
+                <span class="contact-k">LINKEDIN</span>
+                <span>Shashank K V</span>
               </div>
-              <a href="Resume.new%202.pdf" target="_blank" rel="noopener" class="mini-copy">Open PDF</a>
+              <a href="Resume.new%202.pdf" target="_blank" rel="noopener" class="copy-btn">PDF</a>
             </div>
           </div>
         </div>
@@ -680,46 +533,13 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Shashank K V &bull; Application Support Engineer | Production Support Engineer</p>
-      <a href="#top" class="back-top">Back to top &uarr;</a>
+      <p>&copy; <span id="year"></span> Shashank K V &mdash; 3D Production Support Portfolio</p>
+      <a href="#top" class="back-top">Top &uarr;</a>
     </div>
   </footer>
 
-  <!-- Quick Command Palette Modal -->
-  <div class="palette-backdrop" id="palette-backdrop" hidden>
-    <div class="palette-dialog" role="dialog" aria-modal="true" aria-labelledby="palette-title">
-      <div class="palette-input-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="M21 21l-4.35-4.35"></path>
-        </svg>
-        <input
-          type="text"
-          id="palette-search"
-          placeholder="Jump to section or run an action..."
-          aria-label="Command palette search"
-        />
-        <button type="button" class="palette-esc" id="close-palette-btn">ESC</button>
-      </div>
-      <div class="palette-title" id="palette-title">Quick Navigation &amp; Actions</div>
-      <ul class="palette-list" id="palette-list">
-        <li><button type="button" data-action="nav:#summary">Go to Overview &amp; Architecture Stack</button></li>
-        <li><button type="button" data-action="nav:#skills">Go to Technical Skills Matrix</button></li>
-        <li><button type="button" data-action="nav:#experience">Go to TCS Experience</button></li>
-        <li><button type="button" data-action="nav:#project">Go to British Telecommunications (BT) Project</button></li>
-        <li><button type="button" data-action="nav:#education">Go to Education &amp; Personal Details</button></li>
-        <li><button type="button" data-action="nav:#contact">Go to Contact Details</button></li>
-        <li><button type="button" data-action="copy:Shashankgowda7214@gmail.com">Copy Email: Shashankgowda7214@gmail.com</button></li>
-        <li><button type="button" data-action="copy:+91 9902269678">Copy Phone: +91 9902269678</button></li>
-        <li><button type="button" data-action="theme">Toggle Dark / Light Theme</button></li>
-        <li><button type="button" data-action="vcard">Download Contact Card (.vcf)</button></li>
-        <li><button type="button" data-action="print">Print Resume View</button></li>
-      </ul>
-    </div>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

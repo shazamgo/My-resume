@@ -1,45 +1,25 @@
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
 document.addEventListener("DOMContentLoaded", () => {
-  const root = document.documentElement;
-  const themeToggle = document.getElementById("theme-toggle");
-  const mobileToggle = document.getElementById("mobile-menu-toggle");
-  const mobileDrawer = document.getElementById("mobile-drawer");
-  const printBtn = document.getElementById("print-btn");
-  const vcardBtn = document.getElementById("download-vcard-btn");
   const yearEl = document.getElementById("year");
   const toastEl = document.getElementById("toast");
-  const progressBar = document.getElementById("scroll-progress-bar");
+  const motionBtn = document.getElementById("toggle-3d-motion");
+  const webglStatus = document.getElementById("webgl-status");
+  const mobileToggle = document.getElementById("mobile-menu-toggle");
+  const mobileDrawer = document.getElementById("mobile-drawer");
 
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Scroll Progress Bar
-  function updateScrollProgress() {
-    if (!progressBar) return;
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-    progressBar.style.width = `${pct}%`;
-  }
-  window.addEventListener("scroll", updateScrollProgress, { passive: true });
-  updateScrollProgress();
-
-  // Theme Persistence
-  const savedTheme = localStorage.getItem("resume-theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
-    root.setAttribute("data-theme", savedTheme);
-  }
-
-  function toggleTheme() {
-    const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
-    const next = current === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("resume-theme", next);
-    showToast(`Switched to ${next} theme`);
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", toggleTheme);
+  // Toast helper
+  let toastTimer;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 2200);
   }
 
   // Mobile Menu
@@ -49,177 +29,153 @@ document.addEventListener("DOMContentLoaded", () => {
       mobileToggle.setAttribute("aria-expanded", String(!expanded));
       mobileDrawer.hidden = expanded;
     });
-
-    mobileDrawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
+    mobileDrawer.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
         mobileToggle.setAttribute("aria-expanded", "false");
         mobileDrawer.hidden = true;
       });
     });
   }
 
-  // Toast
-  let toastTimer;
-  function showToast(message) {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 2400);
-  }
-
-  // Copy Helper
-  async function copyValue(value) {
-    if (!value) return;
-    try {
-      await navigator.clipboard.writeText(value);
-      showToast(`Copied: ${value}`);
-    } catch {
-      showToast(`Value: ${value}`);
-    }
-  }
-
+  // Copy Buttons
   document.querySelectorAll("[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", () => copyValue(btn.getAttribute("data-copy")));
-  });
-
-  // vCard Generator
-  function downloadVCard() {
-    const vcard = [
-      "BEGIN:VCARD",
-      "VERSION:3.0",
-      "N:K V;Shashank;;;",
-      "FN:Shashank K V",
-      "ORG:Tata Consultancy Services (TCS)",
-      "TITLE:Application Support Engineer | Production Support Engineer",
-      "TEL;TYPE=CELL:+919902269678",
-      "EMAIL;TYPE=INTERNET:Shashankgowda7214@gmail.com",
-      "NOTE:3.8 years experience in Linux, Oracle WebLogic, PL/SQL, Shell Scripting, ServiceNow, Dynatrace, Splunk, JARVIS.",
-      "END:VCARD",
-    ].join("\r\n");
-
-    const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "Shashank_KV.vcf";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    showToast("Downloaded Shashank_KV.vcf");
-  }
-
-  if (vcardBtn) {
-    vcardBtn.addEventListener("click", downloadVCard);
-  }
-
-  if (printBtn) {
-    printBtn.addEventListener("click", () => window.print());
-  }
-
-  // Interactive Architecture Layer Explorer
-  const archLayers = {
-    observability: {
-      tag: "MONITORING & LOGGING",
-      title: "Proactive Application Observability",
-      desc: "Real-time application monitoring, log analysis, performance diagnostics, and alert management using Dynatrace, Splunk, and JARVIS across 24x7 BT production systems.",
-      chips: ["Dynatrace", "Splunk", "JARVIS", "Log Analysis", "Alert Management"],
-    },
-    middleware: {
-      tag: "MIDDLEWARE & SECURITY",
-      title: "WebLogic Administration & SSL/TLS",
-      desc: "WebLogic server administration, JAR file deployments, application configuration, SSL/TLS certificate management, WebLogic keystores, and connectivity troubleshooting.",
-      chips: ["WebLogic", "JARVIS", "JAR Deployment", "SSL/TLS", "Keystores"],
-    },
-    os: {
-      tag: "OPERATING SYSTEMS & SCRIPTING",
-      title: "Linux Ops, Migration & Automation",
-      desc: "Linux, Oracle Linux, and Unix server administration, Oracle Linux migration execution, shell scripting, script execution, and process automation.",
-      chips: ["Linux", "Oracle Linux", "Unix", "Shell Scripting", "Process Automation"],
-    },
-    database: {
-      tag: "DATABASE & ITSM OPERATIONS",
-      title: "PL/SQL Validation & ServiceNow SLA",
-      desc: "Oracle Database PL/SQL & SQL query analysis for backend troubleshooting alongside ServiceNow incident, problem, change management, and SLA monitoring.",
-      chips: ["Oracle Database", "PL/SQL", "ServiceNow", "SLA Monitoring", "RCA"],
-    },
-  };
-
-  const archNodes = document.querySelectorAll(".arch-node");
-  const inspectorTag = document.getElementById("inspector-tag");
-  const inspectorTitle = document.getElementById("inspector-title");
-  const inspectorDesc = document.getElementById("inspector-desc");
-  const inspectorChips = document.getElementById("inspector-chips");
-
-  archNodes.forEach((node) => {
-    node.addEventListener("click", () => {
-      const key = node.getAttribute("data-layer");
-      const data = archLayers[key];
-      if (!data) return;
-
-      archNodes.forEach((n) => {
-        const active = n === node;
-        n.classList.toggle("is-active", active);
-        n.setAttribute("aria-selected", String(active));
-      });
-
-      if (inspectorTag) inspectorTag.textContent = data.tag;
-      if (inspectorTitle) inspectorTitle.textContent = data.title;
-      if (inspectorDesc) inspectorDesc.textContent = data.desc;
-      if (inspectorChips) {
-        inspectorChips.innerHTML = "";
-        data.chips.forEach((label) => {
-          const span = document.createElement("span");
-          span.className = "chip";
-          span.textContent = label;
-          inspectorChips.appendChild(span);
-        });
+    btn.addEventListener("click", async () => {
+      const value = btn.getAttribute("data-copy");
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        showToast(`Copied: ${value}`);
+      } catch {
+        showToast(`Value: ${value}`);
       }
     });
   });
 
-  // Skills Filtering & Search
+  // 3D Tilt Physics on Cards
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedMotion) {
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      const maxTilt = Number(card.getAttribute("data-tilt-max") || 10);
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - py) * maxTilt;
+        const ry = (px - 0.5) * maxTilt;
+        card.style.setProperty("--mx", `${px * 100}%`);
+        card.style.setProperty("--my", `${py * 100}%`);
+        card.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "perspective(1100px) rotateX(0deg) rotateY(0deg)";
+      });
+    });
+  }
+
+  // Interactive 3D Rotating Cube
+  const cubeEl = document.getElementById("cube-3d");
+  const cubeStage = document.getElementById("cube-stage");
+  const faceBtns = document.querySelectorAll(".face-btn");
+
+  const faceRotations = {
+    front: { x: -8, y: 8 },
+    back: { x: -8, y: 188 },
+    right: { x: -8, y: -82 },
+    left: { x: -8, y: 98 },
+    top: { x: -86, y: 10 },
+    bottom: { x: 94, y: 10 },
+  };
+
+  let cubeRotX = -16;
+  let cubeRotY = 24;
+  let isDraggingCube = false;
+  let startX = 0;
+  let startY = 0;
+
+  function applyCubeRotation() {
+    if (cubeEl) {
+      cubeEl.style.transform = `rotateX(${cubeRotX}deg) rotateY(${cubeRotY}deg)`;
+    }
+  }
+
+  faceBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const face = btn.getAttribute("data-face");
+      const target = faceRotations[face];
+      if (!target) return;
+      faceBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      cubeRotX = target.x;
+      cubeRotY = target.y;
+      applyCubeRotation();
+    });
+  });
+
+  if (cubeStage && cubeEl) {
+    cubeStage.addEventListener("pointerdown", (e) => {
+      isDraggingCube = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      cubeEl.classList.add("is-dragging");
+      cubeStage.setPointerCapture(e.pointerId);
+    });
+
+    cubeStage.addEventListener("pointermove", (e) => {
+      if (!isDraggingCube) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      startX = e.clientX;
+      startY = e.clientY;
+      cubeRotY += dx * 0.55;
+      cubeRotX -= dy * 0.55;
+      applyCubeRotation();
+    });
+
+    const endDrag = () => {
+      isDraggingCube = false;
+      cubeEl.classList.remove("is-dragging");
+    };
+    cubeStage.addEventListener("pointerup", endDrag);
+    cubeStage.addEventListener("pointercancel", endDrag);
+  }
+
+  // 3D Flip Project Card
+  const flipBtn = document.getElementById("flip-project-btn");
+  const flipCard = document.getElementById("project-flip-card");
+  if (flipBtn && flipCard) {
+    flipBtn.addEventListener("click", () => {
+      flipCard.classList.toggle("is-flipped");
+    });
+  }
+
+  // Skill Filter & Search
   const filterPills = document.querySelectorAll(".filter-pill");
-  const skillCards = document.querySelectorAll(".skill-card");
+  const skillCards = document.querySelectorAll(".skill-card-3d");
   const skillSearch = document.getElementById("skill-search");
   const skillsEmpty = document.getElementById("skills-empty");
-  const skillsCounter = document.getElementById("skills-counter");
-  const resetSkillsBtn = document.getElementById("reset-skills-btn");
   let activeGroup = "all";
 
   function applySkillFilters() {
     const query = (skillSearch ? skillSearch.value : "").trim().toLowerCase();
-    let visibleCount = 0;
+    let visible = 0;
 
     skillCards.forEach((card) => {
       const group = card.getAttribute("data-group") || "";
-      const groupMatches = activeGroup === "all" || group === activeGroup;
-      const tags = card.querySelectorAll(".tag");
-      const heading = (card.querySelector("h3")?.textContent || "").toLowerCase();
+      const groupOk = activeGroup === "all" || group === activeGroup;
+      const title = (card.querySelector("h3")?.textContent || "").toLowerCase();
+      let textOk = query === "" || title.includes(query);
 
-      let textMatches = query === "" || heading.includes(query);
-
-      tags.forEach((tag) => {
-        const tagText = (tag.textContent || "").toLowerCase();
-        const isMatch = query !== "" && tagText.includes(query);
-        tag.classList.toggle("is-match", isMatch);
-        if (isMatch) textMatches = true;
+      card.querySelectorAll(".tag-cloud span").forEach((tag) => {
+        const match = query !== "" && (tag.textContent || "").toLowerCase().includes(query);
+        tag.classList.toggle("is-match", match);
+        if (match) textOk = true;
       });
 
-      const show = groupMatches && textMatches;
+      const show = groupOk && textOk;
       card.hidden = !show;
-      if (show) visibleCount += 1;
+      if (show) visible += 1;
     });
 
-    if (skillsCounter) {
-      skillsCounter.textContent = `${visibleCount} / ${skillCards.length} domains`;
-    }
-    if (skillsEmpty) {
-      skillsEmpty.hidden = visibleCount > 0;
-    }
+    if (skillsEmpty) skillsEmpty.hidden = visible > 0;
   }
 
   filterPills.forEach((pill) => {
@@ -235,142 +191,205 @@ document.addEventListener("DOMContentLoaded", () => {
     skillSearch.addEventListener("input", applySkillFilters);
   }
 
-  if (resetSkillsBtn) {
-    resetSkillsBtn.addEventListener("click", () => {
-      activeGroup = "all";
-      if (skillSearch) skillSearch.value = "";
-      filterPills.forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-filter") === "all"));
-      applySkillFilters();
-    });
-  }
-
-  // Project Tabs
-  const tabBtns = document.querySelectorAll(".tab-btn");
-  const tabPanels = {
-    highlights: document.getElementById("tab-highlights"),
-    summary: document.getElementById("tab-summary"),
-    workflow: document.getElementById("tab-workflow"),
-  };
-
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-tab");
-      tabBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", String(active));
-      });
-      Object.entries(tabPanels).forEach(([key, panel]) => {
-        if (!panel) return;
-        const active = key === target;
-        panel.hidden = !active;
-        panel.classList.toggle("is-active", active);
-      });
-    });
-  });
-
-  // Command Palette
-  const paletteBackdrop = document.getElementById("palette-backdrop");
-  const openPaletteBtn = document.getElementById("open-palette-btn");
-  const closePaletteBtn = document.getElementById("close-palette-btn");
-  const paletteSearch = document.getElementById("palette-search");
-  const paletteItems = document.querySelectorAll("#palette-list li");
-
-  function openPalette() {
-    if (!paletteBackdrop) return;
-    paletteBackdrop.hidden = false;
-    if (paletteSearch) {
-      paletteSearch.value = "";
-      filterPalette("");
-      paletteSearch.focus();
-    }
-  }
-
-  function closePalette() {
-    if (!paletteBackdrop) return;
-    paletteBackdrop.hidden = true;
-  }
-
-  function filterPalette(query) {
-    const q = query.trim().toLowerCase();
-    paletteItems.forEach((li) => {
-      const text = (li.textContent || "").toLowerCase();
-      li.hidden = q !== "" && !text.includes(q);
-    });
-  }
-
-  if (openPaletteBtn) openPaletteBtn.addEventListener("click", openPalette);
-  if (closePaletteBtn) closePaletteBtn.addEventListener("click", closePalette);
-  if (paletteBackdrop) {
-    paletteBackdrop.addEventListener("click", (e) => {
-      if (e.target === paletteBackdrop) closePalette();
-    });
-  }
-  if (paletteSearch) {
-    paletteSearch.addEventListener("input", () => filterPalette(paletteSearch.value));
-  }
-
-  document.querySelectorAll("#palette-list button").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const action = btn.getAttribute("data-action") || "";
-      closePalette();
-      if (action.startsWith("nav:")) {
-        const target = document.querySelector(action.slice(4));
-        if (target) target.scrollIntoView({ behavior: "smooth" });
-      } else if (action.startsWith("copy:")) {
-        copyValue(action.slice(5));
-      } else if (action === "theme") {
-        toggleTheme();
-      } else if (action === "vcard") {
-        downloadVCard();
-      } else if (action === "print") {
-        window.print();
-      }
-    });
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      if (paletteBackdrop?.hidden) openPalette();
-      else closePalette();
-    } else if (e.key === "Escape" && paletteBackdrop && !paletteBackdrop.hidden) {
-      closePalette();
-    }
-  });
-
-  // Active Navigation & Reveal Observer
+  // Active Nav Highlight
   const sections = document.querySelectorAll("main section[id]");
   const navLinks = document.querySelectorAll(".desktop-nav .nav-link");
-
-  const sectionObserver = new IntersectionObserver(
+  const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const id = entry.target.getAttribute("id");
-          navLinks.forEach((link) => {
-            link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
-          });
+          navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === `#${id}`));
         }
       });
     },
     { rootMargin: "-35% 0px -55% 0px" }
   );
+  sections.forEach((s) => observer.observe(s));
 
-  sections.forEach((sec) => sectionObserver.observe(sec));
+  // WebGL 3D Scene (Three.js)
+  let motionEnabled = !reducedMotion;
+  const canvas = document.getElementById("bg-3d-canvas");
 
-  const revealEls = document.querySelectorAll(".reveal");
-  const revealObserver = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
+  if (!canvas) return;
+
+  try {
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 8.5);
+
+    // Lighting
+    const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+    scene.add(ambient);
+
+    const cyanLight = new THREE.PointLight(0x38bdf8, 4, 30);
+    cyanLight.position.set(4, 4, 6);
+    scene.add(cyanLight);
+
+    const violetLight = new THREE.PointLight(0xa78bfa, 3.5, 30);
+    violetLight.position.set(-5, -3, 4);
+    scene.add(violetLight);
+
+    // Groups for the 3 switchable 3D modes
+    const coreGroup = new THREE.Group();
+    const torusGroup = new THREE.Group();
+    const matrixGroup = new THREE.Group();
+    scene.add(coreGroup, torusGroup, matrixGroup);
+
+    // Mode 1: Ops Core & Orbiting Satellites
+    const icosaGeo = new THREE.IcosahedronGeometry(1.75, 1);
+    const icosaMat = new THREE.MeshStandardMaterial({
+      color: 0x0ea5e9,
+      wireframe: true,
+      emissive: 0x075985,
+      emissiveIntensity: 0.75,
+    });
+    const coreMesh = new THREE.Mesh(icosaGeo, icosaMat);
+    coreGroup.add(coreMesh);
+
+    const innerGeo = new THREE.OctahedronGeometry(0.95, 0);
+    const innerMat = new THREE.MeshStandardMaterial({
+      color: 0xa78bfa,
+      roughness: 0.25,
+      metalness: 0.8,
+    });
+    coreGroup.add(new THREE.Mesh(innerGeo, innerMat));
+
+    const ringGeo = new THREE.TorusGeometry(2.65, 0.025, 16, 100);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.5 });
+    const ring1 = new THREE.Mesh(ringGeo, ringMat);
+    ring1.rotation.x = Math.PI / 3;
+    coreGroup.add(ring1);
+
+    const ring2 = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.4 }));
+    ring2.rotation.y = Math.PI / 3;
+    coreGroup.add(ring2);
+
+    const satGeo = new THREE.BoxGeometry(0.24, 0.24, 0.24);
+    const satMat = new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x065f46 });
+    const satellites = [];
+    for (let i = 0; i < 8; i++) {
+      const sat = new THREE.Mesh(satGeo, satMat);
+      const angle = (i / 8) * Math.PI * 2;
+      sat.userData = { angle, radius: 2.65 + (i % 2) * 0.45, speed: 0.45 + (i % 3) * 0.15 };
+      coreGroup.add(sat);
+      satellites.push(sat);
+    }
+
+    // Mode 2: Telecom Flux Knot
+    const knotGeo = new THREE.TorusKnotGeometry(1.55, 0.42, 140, 24);
+    const knotMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      wireframe: true,
+      emissive: 0x4c1d95,
+      emissiveIntensity: 0.6,
+    });
+    torusGroup.add(new THREE.Mesh(knotGeo, knotMat));
+    torusGroup.visible = false;
+
+    // Mode 3: Node Lattice Grid
+    const cubeGeo = new THREE.BoxGeometry(0.26, 0.26, 0.26);
+    const cubeMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.65 });
+    for (let x = -2; x <= 2; x++) {
+      for (let y = -1; y <= 1; y++) {
+        for (let z = -1; z <= 1; z++) {
+          const m = new THREE.Mesh(cubeGeo, cubeMat);
+          m.position.set(x * 0.95, y * 0.95, z * 0.95);
+          matrixGroup.add(m);
         }
-      });
-    },
-    { threshold: 0.08 }
-  );
+      }
+    }
+    matrixGroup.visible = false;
 
-  revealEls.forEach((el) => revealObserver.observe(el));
+    // 3D Starfield Particles
+    const starCount = 650;
+    const starPositions = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount * 3; i++) {
+      starPositions[i] = (Math.random() - 0.5) * 28;
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+    const starMat = new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.055, transparent: true, opacity: 0.75 });
+    const stars = new THREE.Points(starGeo, starMat);
+    scene.add(stars);
+
+    // Mode Switcher
+    let activeMode = "core";
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeMode = btn.getAttribute("data-scene-mode") || "core";
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        coreGroup.visible = activeMode === "core";
+        torusGroup.visible = activeMode === "torus";
+        matrixGroup.visible = activeMode === "matrix";
+      });
+    });
+
+    if (motionBtn) {
+      motionBtn.addEventListener("click", () => {
+        motionEnabled = !motionEnabled;
+        motionBtn.textContent = `3D Motion: ${motionEnabled ? "ON" : "PAUSED"}`;
+      });
+    }
+
+    // Pointer Parallax
+    let targetX = 0;
+    let targetY = 0;
+    window.addEventListener("pointermove", (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      const scrollRatio = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+      if (motionEnabled) {
+        coreGroup.rotation.y = t * 0.25 + scrollRatio * 2.2;
+        coreGroup.rotation.x = Math.sin(t * 0.2) * 0.25;
+        ring1.rotation.z = t * 0.35;
+        ring2.rotation.x = t * 0.3;
+
+        satellites.forEach((sat) => {
+          const a = sat.userData.angle + t * sat.userData.speed;
+          sat.position.set(
+            Math.cos(a) * sat.userData.radius,
+            Math.sin(a * 1.4) * 0.9,
+            Math.sin(a) * sat.userData.radius
+          );
+          sat.rotation.x = t;
+          sat.rotation.y = t;
+        });
+
+        torusGroup.rotation.y = t * 0.3 + scrollRatio * 2;
+        torusGroup.rotation.x = t * 0.18;
+
+        matrixGroup.rotation.y = t * 0.22 + scrollRatio * 1.8;
+        matrixGroup.rotation.x = Math.sin(t * 0.25) * 0.3;
+
+        stars.rotation.y = t * 0.02;
+      }
+
+      camera.position.x += (targetX * 1.15 - camera.position.x) * 0.04;
+      camera.position.y += (-targetY * 0.85 - camera.position.y) * 0.04;
+      camera.lookAt(0, 0, 0);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  } catch {
+    if (webglStatus) webglStatus.textContent = "CSS 3D MODE";
+  }
 });
