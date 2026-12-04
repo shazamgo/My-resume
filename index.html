@@ -6,7 +6,7 @@
   <title>Shashank K V — Application &amp; Production Support Engineer</title>
   <meta
     name="description"
-    content="Portfolio and interactive resume of Shashank K V, Application Support & Production Support Engineer with 3.8 years of experience at TCS supporting British Telecommunications (BT)."
+    content="Portfolio and interactive resume of Shashank K V — Application Support Engineer & Production Support Engineer with 3.8 years of experience at Tata Consultancy Services (TCS) supporting British Telecommunications (BT)."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,17 +19,31 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Top Navigation -->
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Shashank K V Home">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="brand-name">SHASHANK K V</span>
-        <span class="brand-tag">PROD-SUPPORT</span>
+        <span class="brand-monogram" aria-hidden="true">SK</span>
+        <span class="brand-text">
+          <span class="brand-name">Shashank K V</span>
+          <span class="brand-sub">App &amp; Production Support</span>
+        </span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#summary" class="nav-link">Summary</a>
+        <a href="#summary" class="nav-link is-active">Overview</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#project" class="nav-link">BT Project</a>
@@ -38,6 +52,21 @@
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          class="cmd-trigger"
+          id="open-palette-btn"
+          aria-label="Open quick command palette"
+          title="Quick Actions (Ctrl+K)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <span class="cmd-label">Quick Jump</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
         <button
           type="button"
           class="icon-btn"
@@ -58,9 +87,9 @@
           href="Resume.new%202.pdf"
           target="_blank"
           rel="noopener"
-          class="btn btn-sm btn-outline"
+          class="btn btn-sm btn-primary hide-xs"
         >
-          View PDF
+          Resume PDF
         </a>
 
         <button
@@ -83,9 +112,9 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav aria-label="Mobile Navigation">
-        <a href="#summary" class="mobile-nav-link">Summary</a>
+        <a href="#summary" class="mobile-nav-link">Overview</a>
         <a href="#skills" class="mobile-nav-link">Technical Skills</a>
-        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#experience" class="mobile-nav-link">Professional Experience</a>
         <a href="#project" class="mobile-nav-link">BT Project</a>
         <a href="#education" class="mobile-nav-link">Education &amp; Details</a>
         <a href="#contact" class="mobile-nav-link">Contact</a>
@@ -98,18 +127,16 @@
     <section class="hero section" id="summary">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <div class="eyebrow">
-            <span class="pulse-badge">
-              <span class="pulse-ring" aria-hidden="true"></span>
-              24&times;7 Enterprise Production Operations
-            </span>
+          <div class="status-ribbon">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>24&times;7 Enterprise Production Operations &bull; SLA-Driven Support</span>
           </div>
 
           <h1 class="hero-title">
             Shashank K V
           </h1>
           <p class="hero-role">
-            Application Support Engineer <span class="sep">|</span> Production Support Engineer
+            Application Support Engineer <span class="role-divider">/</span> Production Support Engineer
           </p>
 
           <p class="hero-summary">
@@ -119,87 +146,133 @@
             deployments, and SLA-driven operations.
           </p>
 
-          <div class="hero-cta">
-            <a href="#contact" class="btn btn-primary">Get in Touch</a>
-            <a href="Resume.new%202.pdf" download="Shashank_KV_Resume.pdf" class="btn btn-secondary">
-              Download Resume PDF
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              <span>Contact Shashank</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"></path>
+              </svg>
             </a>
-            <button type="button" class="btn btn-ghost" id="print-btn">Print View</button>
+            <a href="Resume.new%202.pdf" download="Shashank_KV_Resume.pdf" class="btn btn-secondary">
+              Download PDF
+            </a>
+            <button type="button" class="btn btn-secondary" id="download-vcard-btn">
+              Save Contact (.vcf)
+            </button>
+            <button type="button" class="btn btn-ghost" id="print-btn">
+              Print
+            </button>
           </div>
 
-          <div class="hero-metrics" aria-label="Key Profile Highlights">
-            <div class="metric-card">
-              <span class="metric-value">3.8 Yrs</span>
-              <span class="metric-label">Production Support Experience</span>
+          <div class="kpi-strip" aria-label="Profile Key Facts">
+            <div class="kpi-item">
+              <span class="kpi-num">3.8 Yrs</span>
+              <span class="kpi-text">Enterprise App &amp; Prod Support</span>
             </div>
-            <div class="metric-card">
-              <span class="metric-value">24&times;7</span>
-              <span class="metric-label">Mission-Critical BT Telecom Ops</span>
+            <div class="kpi-item">
+              <span class="kpi-num">TCS &rarr; BT</span>
+              <span class="kpi-text">Oct 2022 &ndash; July 01 2026</span>
             </div>
-            <div class="metric-card">
-              <span class="metric-value">SLA-Driven</span>
-              <span class="metric-label">Incident, Problem &amp; RCA Ownership</span>
+            <div class="kpi-item">
+              <span class="kpi-num">24&times;7 Ops</span>
+              <span class="kpi-text">Monitoring, Deployments &amp; RCA</span>
             </div>
           </div>
         </div>
 
-        <!-- Operational Stack Panel -->
-        <aside class="ops-console reveal" aria-label="Production Support Stack Overview">
-          <div class="console-header">
-            <div class="console-dots" aria-hidden="true">
+        <!-- Interactive Production Architecture Explorer -->
+        <aside class="arch-card reveal" aria-label="Interactive Production Stack Explorer">
+          <div class="arch-top">
+            <div class="window-dots" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
-            <span class="console-title">prod-ops://shashank-kv/stack</span>
-            <span class="console-badge">ACTIVE</span>
+            <span class="arch-path">bt-prod-ops // interactive-stack</span>
+            <span class="arch-status">LIVE</span>
           </div>
 
-          <div class="console-body">
-            <div class="stack-row">
-              <span class="stack-key">CURRENT_ORG</span>
-              <span class="stack-val">Tata Consultancy Services (TCS)</span>
-            </div>
-            <div class="stack-row">
-              <span class="stack-key">CLIENT_ENV</span>
-              <span class="stack-val">British Telecommunications (BT)</span>
-            </div>
-            <div class="stack-row">
-              <span class="stack-key">TENURE</span>
-              <span class="stack-val">Oct 2022 &ndash; July 01 2026</span>
-            </div>
+          <div class="arch-body">
+            <p class="arch-hint">Select any operational layer to inspect tools &amp; ownership:</p>
 
-            <div class="console-divider"></div>
-
-            <div class="pipeline-list">
-              <div class="pipeline-item">
-                <span class="pipe-layer">01 // OS &amp; SCRIPTING</span>
-                <span class="pipe-tools">Linux &bull; Oracle Linux &bull; Unix &bull; Shell Scripting</span>
-              </div>
-              <div class="pipeline-item">
-                <span class="pipe-layer">02 // MIDDLEWARE &amp; DEPLOY</span>
-                <span class="pipe-tools">Oracle WebLogic &bull; JARVIS &bull; JAR Deployments</span>
-              </div>
-              <div class="pipeline-item">
-                <span class="pipe-layer">03 // DATABASE &amp; VALIDATION</span>
-                <span class="pipe-tools">Oracle Database &bull; PL/SQL &bull; SQL Query Analysis</span>
-              </div>
-              <div class="pipeline-item">
-                <span class="pipe-layer">04 // OBSERVABILITY &amp; ITSM</span>
-                <span class="pipe-tools">Dynatrace &bull; Splunk &bull; ServiceNow &bull; SSL/TLS</span>
-              </div>
-            </div>
-
-            <div class="console-divider"></div>
-
-            <div class="quick-contact-strip">
-              <button type="button" class="copy-chip" data-copy="+91 9902269678" title="Copy phone number">
-                <span class="chip-label">Phone:</span> +91 9902269678
+            <div class="arch-nodes" role="tablist" aria-label="Operational Stack Layers">
+              <button type="button" class="arch-node is-active" data-layer="observability" role="tab" aria-selected="true">
+                <span class="node-idx">01</span>
+                <span class="node-name">Observability</span>
+                <span class="node-sub">Dynatrace &bull; Splunk</span>
               </button>
-              <button type="button" class="copy-chip" data-copy="Shashankgowda7214@gmail.com" title="Copy email address">
-                <span class="chip-label">Email:</span> Shashankgowda7214@gmail.com
+              <button type="button" class="arch-node" data-layer="middleware" role="tab" aria-selected="false">
+                <span class="node-idx">02</span>
+                <span class="node-name">Middleware &amp; TLS</span>
+                <span class="node-sub">WebLogic &bull; JARVIS</span>
+              </button>
+              <button type="button" class="arch-node" data-layer="os" role="tab" aria-selected="false">
+                <span class="node-idx">03</span>
+                <span class="node-name">Linux &amp; Scripting</span>
+                <span class="node-sub">Oracle Linux &bull; Shell</span>
+              </button>
+              <button type="button" class="arch-node" data-layer="database" role="tab" aria-selected="false">
+                <span class="node-idx">04</span>
+                <span class="node-name">Database &amp; ITSM</span>
+                <span class="node-sub">PL/SQL &bull; ServiceNow</span>
+              </button>
+            </div>
+
+            <div class="arch-inspector" id="arch-inspector" aria-live="polite">
+              <div class="inspector-head">
+                <span class="inspector-tag" id="inspector-tag">MONITORING &amp; LOGGING</span>
+                <strong id="inspector-title">Proactive Application Observability</strong>
+              </div>
+              <p class="inspector-desc" id="inspector-desc">
+                Real-time application monitoring, log analysis, performance diagnostics, and alert management using Dynatrace, Splunk, and JARVIS across 24&times;7 BT production systems.
+              </p>
+              <div class="inspector-chips" id="inspector-chips">
+                <span class="chip">Dynatrace</span>
+                <span class="chip">Splunk</span>
+                <span class="chip">JARVIS</span>
+                <span class="chip">Log Analysis</span>
+                <span class="chip">Alert Management</span>
+              </div>
+            </div>
+
+            <div class="arch-footer">
+              <button type="button" class="inline-copy" data-copy="+91 9902269678">
+                <span class="copy-k">TEL</span>
+                <span>+91 9902269678</span>
+              </button>
+              <button type="button" class="inline-copy" data-copy="Shashankgowda7214@gmail.com">
+                <span class="copy-k">MAIL</span>
+                <span>Shashankgowda7214@gmail.com</span>
               </button>
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- Core Pillars Bento -->
+    <section class="section section-compact" aria-label="Core Operational Pillars">
+      <div class="container">
+        <div class="bento-pillars reveal">
+          <div class="pillar-tile">
+            <span class="pillar-num">01</span>
+            <h3>24&times;7 Incident &amp; SLA Ownership</h3>
+            <p>ServiceNow incident management, change management, service requests, and SLA-driven production operations.</p>
+          </div>
+          <div class="pillar-tile">
+            <span class="pillar-num">02</span>
+            <h3>WebLogic &amp; Release Operations</h3>
+            <p>WebLogic server administration, JARVIS monitoring, JAR file deployments, application configuration, and keystores.</p>
+          </div>
+          <div class="pillar-tile">
+            <span class="pillar-num">03</span>
+            <h3>Linux, Migration &amp; Automation</h3>
+            <p>Linux/Oracle Linux administration, Oracle Linux migration support, shell scripting, and process automation.</p>
+          </div>
+          <div class="pillar-tile">
+            <span class="pillar-num">04</span>
+            <h3>Backend &amp; Security Diagnostics</h3>
+            <p>Oracle Database PL/SQL troubleshooting, query analysis, SSL/TLS certificate management, and connectivity checks.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -208,31 +281,38 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">01 / CAPABILITIES</span>
+            <span class="section-kicker">01 // TECHNICAL MATRIX</span>
             <h2 class="section-title">Technical Skills</h2>
           </div>
           <p class="section-desc">
-            Core tools, platforms, and operational practices across infrastructure, middleware, databases, monitoring, and ITSM.
+            Filter by operational domain or search across all 8 skill categories from the resume.
           </p>
         </div>
 
-        <!-- Filter Bar -->
-        <div class="skills-toolbar reveal">
-          <div class="filter-pills" role="tablist" aria-label="Filter skills by domain">
-            <button type="button" class="filter-pill is-active" data-filter="all">All Domains (8)</button>
+        <div class="skills-controls reveal">
+          <div class="filter-pills" role="tablist" aria-label="Filter skills by category">
+            <button type="button" class="filter-pill is-active" data-filter="all">All Domains</button>
             <button type="button" class="filter-pill" data-filter="support">Support &amp; ITSM</button>
             <button type="button" class="filter-pill" data-filter="infra">OS &amp; Middleware</button>
             <button type="button" class="filter-pill" data-filter="data">Databases &amp; Scripting</button>
             <button type="button" class="filter-pill" data-filter="observability">Monitoring &amp; Security</button>
           </div>
-          <div class="skill-search-wrap">
-            <input
-              type="search"
-              id="skill-search"
-              class="skill-search"
-              placeholder="Filter skill (e.g. WebLogic, PL/SQL, Splunk)..."
-              aria-label="Search technical skills"
-            />
+
+          <div class="search-meta-wrap">
+            <div class="skill-search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <input
+                type="search"
+                id="skill-search"
+                class="skill-search"
+                placeholder="Search skill (e.g. WebLogic, PL/SQL, SSL/TLS)..."
+                aria-label="Search technical skills"
+              />
+            </div>
+            <span class="skills-counter" id="skills-counter">8 / 8 domains</span>
           </div>
         </div>
 
@@ -350,9 +430,10 @@
           </article>
         </div>
 
-        <p class="no-results" id="skills-empty" hidden>
-          No matching skills found. Try clearing your filter or search query.
-        </p>
+        <div class="no-results" id="skills-empty" hidden>
+          <p>No matching skills found for your current filter.</p>
+          <button type="button" class="btn btn-sm btn-secondary" id="reset-skills-btn">Reset Filters</button>
+        </div>
       </div>
     </section>
 
@@ -361,25 +442,30 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">02 / CAREER TIMELINE</span>
+            <span class="section-kicker">02 // WORK HISTORY</span>
             <h2 class="section-title">Professional Experience</h2>
           </div>
           <p class="section-desc">
-            Delivering stable, high-availability 24&times;7 enterprise production operations and rapid incident resolution.
+            3.8 years of hands-on production operations, troubleshooting, and cross-functional RCA delivery.
           </p>
         </div>
 
-        <div class="timeline">
-          <article class="timeline-card reveal">
-            <div class="timeline-meta">
+        <article class="experience-card reveal">
+          <div class="exp-header">
+            <div class="exp-brand">
               <div class="company-badge">TCS</div>
               <div>
-                <h3 class="company-name">Tata Consultancy Services (TCS)</h3>
-                <p class="role-name">Application Support Engineer / Production Support Engineer</p>
+                <h3>Tata Consultancy Services (TCS)</h3>
+                <p class="exp-role">Application Support Engineer / Production Support Engineer</p>
               </div>
-              <span class="date-pill">Oct 2022 &ndash; July 01 2026</span>
             </div>
+            <div class="exp-badges">
+              <span class="date-pill">Oct 2022 &ndash; July 01 2026</span>
+              <span class="env-pill">24&times;7 Production</span>
+            </div>
+          </div>
 
+          <div class="exp-grid">
             <ol class="responsibility-list">
               <li>Supported British Telecommunications (BT) applications in a 24&times;7 production environment.</li>
               <li>Monitored enterprise applications using Dynatrace, Splunk, and JARVIS.</li>
@@ -389,121 +475,139 @@
               <li>Managed SSL/TLS certificates, WebLogic keystores, deployments, and Oracle Linux migration.</li>
               <li>Worked with cross-functional teams for root cause analysis and permanent fixes.</li>
             </ol>
-          </article>
-        </div>
+
+            <aside class="exp-stack-panel" aria-label="Tools Used at TCS">
+              <h4>Primary Production Stack</h4>
+              <div class="mini-tags">
+                <span>Linux</span>
+                <span>Oracle Linux</span>
+                <span>WebLogic</span>
+                <span>JARVIS</span>
+                <span>PL/SQL</span>
+                <span>Shell Scripting</span>
+                <span>Dynatrace</span>
+                <span>Splunk</span>
+                <span>ServiceNow</span>
+                <span>SSL/TLS Keystores</span>
+              </div>
+            </aside>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Project Experience Section -->
+    <!-- Project Experience & Summary Section -->
     <section class="section section-alt" id="project">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">03 / CLIENT ENGAGEMENT</span>
-            <h2 class="section-title">Project Experience &amp; Summary</h2>
+            <span class="section-kicker">03 // CLIENT PROJECT</span>
+            <h2 class="section-title">British Telecommunications (BT)</h2>
           </div>
           <p class="section-desc">
-            End-to-end production ownership for mission-critical telecom systems.
+            End-to-end Application and Production Support ensuring high availability, stability, and business continuity.
           </p>
         </div>
 
-        <div class="project-layout">
-          <article class="project-card reveal">
-            <div class="project-header">
-              <div>
-                <span class="client-label">CLIENT</span>
-                <h3>British Telecommunications (BT)</h3>
-                <p class="project-role">Role: Application Support Engineer / Production Support Engineer</p>
-              </div>
-              <span class="status-pill">Mission-Critical Telecom</span>
+        <div class="project-shell reveal">
+          <div class="project-topbar">
+            <div>
+              <span class="client-kicker">CLIENT ENGAGEMENT</span>
+              <h3>British Telecommunications (BT)</h3>
+              <p class="project-role">Role: Application Support Engineer / Production Support Engineer</p>
             </div>
+            <span class="status-pill">High Availability &amp; Business Continuity</span>
+          </div>
 
-            <div class="project-tabs" role="tablist" aria-label="Project details view">
-              <button type="button" class="tab-btn is-active" data-tab="highlights" role="tab" aria-selected="true">
-                Key Responsibilities
-              </button>
-              <button type="button" class="tab-btn" data-tab="summary" role="tab" aria-selected="false">
-                Project Summary
-              </button>
-            </div>
+          <div class="project-tabs" role="tablist" aria-label="Project details views">
+            <button type="button" class="tab-btn is-active" data-tab="highlights" role="tab" aria-selected="true">
+              Project Responsibilities
+            </button>
+            <button type="button" class="tab-btn" data-tab="summary" role="tab" aria-selected="false">
+              Project Summary
+            </button>
+            <button type="button" class="tab-btn" data-tab="workflow" role="tab" aria-selected="false">
+              Incident-to-RCA Workflow
+            </button>
+          </div>
 
-            <div class="tab-panel is-active" id="tab-highlights" role="tabpanel">
-              <ul class="bullet-list">
-                <li>Supported mission-critical telecom applications ensuring high availability and business continuity.</li>
-                <li>Performed proactive monitoring, incident management, problem management, and production support.</li>
-                <li>Handled WebLogic server administration, Linux troubleshooting, PL/SQL query execution, deployments, and certificate management.</li>
-                <li>Used ServiceNow, Dynatrace, Splunk, and JARVIS for ticket management, monitoring, and diagnostics.</li>
-                <li>Collaborated with development, infrastructure, and database teams to resolve critical production issues and perform Root Cause Analysis (RCA).</li>
-              </ul>
-            </div>
+          <div class="tab-panel is-active" id="tab-highlights" role="tabpanel">
+            <ul class="bullet-list">
+              <li>Supported mission-critical telecom applications ensuring high availability and business continuity.</li>
+              <li>Performed proactive monitoring, incident management, problem management, and production support.</li>
+              <li>Handled WebLogic server administration, Linux troubleshooting, PL/SQL query execution, deployments, and certificate management.</li>
+              <li>Used ServiceNow, Dynatrace, Splunk, and JARVIS for ticket management, monitoring, and diagnostics.</li>
+              <li>Collaborated with development, infrastructure, and database teams to resolve critical production issues and perform Root Cause Analysis (RCA).</li>
+            </ul>
+          </div>
 
-            <div class="tab-panel" id="tab-summary" role="tabpanel" hidden>
-              <p class="summary-prose">
-                Provided end-to-end Application and Production Support for mission-critical telecom applications at
-                British Telecommunications (BT), ensuring high availability, stability, and business continuity.
-                Responsible for proactive application monitoring, incident and problem management, production
-                troubleshooting, and timely resolution of critical issues. Supported WebLogic servers and Linux
-                environments, performed PL/SQL and database-related troubleshooting, application deployments, and
-                SSL/TLS certificate management. Utilized ServiceNow, Dynatrace, Splunk, and JARVIS for incident
-                tracking, monitoring, log analysis, and application diagnostics. Worked closely with development,
-                infrastructure, and database teams to troubleshoot complex production issues, identify root causes,
-                implement corrective actions, and maintain reliable application operations.
-              </p>
-            </div>
-          </article>
+          <div class="tab-panel" id="tab-summary" role="tabpanel" hidden>
+            <p class="summary-prose">
+              Provided end-to-end Application and Production Support for mission-critical telecom applications at
+              British Telecommunications (BT), ensuring high availability, stability, and business continuity.
+              Responsible for proactive application monitoring, incident and problem management, production
+              troubleshooting, and timely resolution of critical issues. Supported WebLogic servers and Linux
+              environments, performed PL/SQL and database-related troubleshooting, application deployments, and
+              SSL/TLS certificate management. Utilized ServiceNow, Dynatrace, Splunk, and JARVIS for incident
+              tracking, monitoring, log analysis, and application diagnostics. Worked closely with development,
+              infrastructure, and database teams to troubleshoot complex production issues, identify root causes,
+              implement corrective actions, and maintain reliable application operations.
+            </p>
+          </div>
 
-          <aside class="tool-matrix reveal" aria-label="Project Toolchain">
-            <h4>Core Engagement Toolchain</h4>
-            <div class="matrix-grid">
-              <div class="matrix-item">
-                <span class="matrix-cat">Observability</span>
-                <strong>Dynatrace &amp; Splunk</strong>
-                <p>Proactive monitoring, log analysis, performance &amp; alert management</p>
+          <div class="tab-panel" id="tab-workflow" role="tabpanel" hidden>
+            <div class="workflow-steps">
+              <div class="wf-step">
+                <span class="wf-num">STEP 01</span>
+                <h4>Detect &amp; Monitor</h4>
+                <p>Proactive monitoring and alert management via Dynatrace, Splunk, and JARVIS to catch anomalies early.</p>
               </div>
-              <div class="matrix-item">
-                <span class="matrix-cat">ITSM &amp; SLA</span>
-                <strong>ServiceNow</strong>
-                <p>Incidents, changes, service requests &amp; SLA compliance</p>
+              <div class="wf-step">
+                <span class="wf-num">STEP 02</span>
+                <h4>Triage &amp; Track</h4>
+                <p>Log, prioritize, and track incidents, service requests, and changes in ServiceNow against SLA targets.</p>
               </div>
-              <div class="matrix-item">
-                <span class="matrix-cat">Middleware</span>
-                <strong>WebLogic &amp; JARVIS</strong>
-                <p>Server admin, JAR deployments, keystores &amp; diagnostics</p>
+              <div class="wf-step">
+                <span class="wf-num">STEP 03</span>
+                <h4>Diagnose &amp; Resolve</h4>
+                <p>Inspect Linux/WebLogic logs, run shell scripts, execute PL/SQL validation queries, and verify SSL/TLS connectivity.</p>
               </div>
-              <div class="matrix-item">
-                <span class="matrix-cat">Backend &amp; OS</span>
-                <strong>Oracle Linux &amp; PL/SQL</strong>
-                <p>OS migrations, shell automation &amp; backend validation</p>
+              <div class="wf-step">
+                <span class="wf-num">STEP 04</span>
+                <h4>RCA &amp; Permanent Fix</h4>
+                <p>Partner with development, infrastructure, and database teams to drive Root Cause Analysis and corrective actions.</p>
               </div>
             </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Education & Personal Details Section -->
+    <!-- Education & Personal Details -->
     <section class="section" id="education">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-kicker">04 / BACKGROUND</span>
+            <span class="section-kicker">04 // CREDENTIALS &amp; PROFILE</span>
             <h2 class="section-title">Education &amp; Personal Information</h2>
           </div>
         </div>
 
         <div class="two-col-grid">
           <article class="info-card reveal">
-            <span class="card-kicker">ACADEMIC QUALIFICATION</span>
+            <span class="card-kicker">EDUCATION</span>
             <h3>Bachelor of Engineering (Marine Engineering)</h3>
             <p class="info-sub">Srinivas Institute of Technology</p>
-            <span class="date-pill">2018 &ndash; 2022</span>
+            <div class="edu-footer">
+              <span class="date-pill">2018 &ndash; 2022</span>
+            </div>
           </article>
 
           <article class="info-card reveal">
-            <span class="card-kicker">PERSONAL DETAILS</span>
+            <span class="card-kicker">PERSONAL INFORMATION</span>
             <dl class="details-list">
               <div class="detail-row">
-                <dt>Full Name</dt>
+                <dt>Name</dt>
                 <dd>Shashank K V</dd>
               </div>
               <div class="detail-row">
@@ -531,31 +635,41 @@
     <!-- Contact Section -->
     <section class="section section-alt" id="contact">
       <div class="container">
-        <div class="contact-banner reveal">
-          <div class="contact-copy">
-            <span class="section-kicker">05 / CONNECT</span>
-            <h2>Ready for 24&times;7 Production Support &amp; Application Operations</h2>
+        <div class="contact-panel reveal">
+          <div class="contact-left">
+            <span class="section-kicker">05 // DIRECT CONTACT</span>
+            <h2>Let&rsquo;s Connect</h2>
             <p>
-              Reach out directly via phone or email for Application Support, Production Support, or Infrastructure Operations opportunities.
+              Available for Application Support Engineer, Production Support Engineer, and Enterprise Operations roles.
             </p>
+            <div class="contact-cta-row">
+              <a href="mailto:Shashankgowda7214@gmail.com" class="btn btn-primary">Send Email</a>
+              <a href="tel:+919902269678" class="btn btn-secondary">Call +91 9902269678</a>
+            </div>
           </div>
 
-          <div class="contact-cards">
-            <div class="contact-item">
-              <span class="contact-label">Phone</span>
-              <a href="tel:+919902269678" class="contact-value">+91 9902269678</a>
+          <div class="contact-right">
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Phone</span>
+                <a href="tel:+919902269678" class="contact-val">+91 9902269678</a>
+              </div>
               <button type="button" class="mini-copy" data-copy="+91 9902269678">Copy</button>
             </div>
 
-            <div class="contact-item">
-              <span class="contact-label">Email</span>
-              <a href="mailto:Shashankgowda7214@gmail.com" class="contact-value">Shashankgowda7214@gmail.com</a>
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">Email</span>
+                <a href="mailto:Shashankgowda7214@gmail.com" class="contact-val">Shashankgowda7214@gmail.com</a>
+              </div>
               <button type="button" class="mini-copy" data-copy="Shashankgowda7214@gmail.com">Copy</button>
             </div>
 
-            <div class="contact-item">
-              <span class="contact-label">LinkedIn</span>
-              <span class="contact-value">Shashank K V</span>
+            <div class="contact-row">
+              <div>
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-val">Shashank K V</span>
+              </div>
               <a href="Resume.new%202.pdf" target="_blank" rel="noopener" class="mini-copy">Open PDF</a>
             </div>
           </div>
@@ -566,10 +680,43 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Shashank K V &mdash; Application Support Engineer | Production Support Engineer</p>
+      <p>&copy; <span id="year"></span> Shashank K V &bull; Application Support Engineer | Production Support Engineer</p>
       <a href="#top" class="back-top">Back to top &uarr;</a>
     </div>
   </footer>
+
+  <!-- Quick Command Palette Modal -->
+  <div class="palette-backdrop" id="palette-backdrop" hidden>
+    <div class="palette-dialog" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <div class="palette-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input
+          type="text"
+          id="palette-search"
+          placeholder="Jump to section or run an action..."
+          aria-label="Command palette search"
+        />
+        <button type="button" class="palette-esc" id="close-palette-btn">ESC</button>
+      </div>
+      <div class="palette-title" id="palette-title">Quick Navigation &amp; Actions</div>
+      <ul class="palette-list" id="palette-list">
+        <li><button type="button" data-action="nav:#summary">Go to Overview &amp; Architecture Stack</button></li>
+        <li><button type="button" data-action="nav:#skills">Go to Technical Skills Matrix</button></li>
+        <li><button type="button" data-action="nav:#experience">Go to TCS Experience</button></li>
+        <li><button type="button" data-action="nav:#project">Go to British Telecommunications (BT) Project</button></li>
+        <li><button type="button" data-action="nav:#education">Go to Education &amp; Personal Details</button></li>
+        <li><button type="button" data-action="nav:#contact">Go to Contact Details</button></li>
+        <li><button type="button" data-action="copy:Shashankgowda7214@gmail.com">Copy Email: Shashankgowda7214@gmail.com</button></li>
+        <li><button type="button" data-action="copy:+91 9902269678">Copy Phone: +91 9902269678</button></li>
+        <li><button type="button" data-action="theme">Toggle Dark / Light Theme</button></li>
+        <li><button type="button" data-action="vcard">Download Contact Card (.vcf)</button></li>
+        <li><button type="button" data-action="print">Print Resume View</button></li>
+      </ul>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
